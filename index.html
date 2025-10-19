@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jumble Words Game</title>
+<style>
+  body {
+    background-color: orange;
+    font-family: Arial, sans-serif;
+    position: relative;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Background word "Sign" with low opacity */
+  .background-word {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 100px;
+    color: rgba(255, 255, 255, 0.2);
+    font-weight: bold;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Container for the game */
+  .game-container {
+    position: relative;
+    padding: 50px;
+    text-align: center;
+  }
+
+  /* Jumbled words display */
+  #jumbledWords {
+    font-size: 24px;
+    margin: 20px 0;
+  }
+
+  /* Input box */
+  #userInput {
+    padding: 10px;
+    font-size: 16px;
+    width: 200px;
+  }
+
+  /* Submit button */
+  #submitBtn {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin-left: 10px;
+    cursor: pointer;
+  }
+
+  /* Message display */
+  #message {
+    margin-top: 20px;
+    font-size: 18px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Background "Sign" word -->
+<div class="background-word">Sign</div>
+
+<div class="game-container">
+  <h1>Jumble Words Game</h1>
+  <div id="jumbledWords"></div>
+  <input type="text" id="userInput" placeholder="Your answer" />
+  <button id="submitBtn">Submit</button>
+  <div id="message"></div>
+</div>
+
+<script>
+  // List of words to jumble
+  const words = ['apple', 'banana', 'orange', 'grape', 'lemon'];
+
+  let currentWord = '';
+  let jumbledWord = '';
+
+  // Function to shuffle the letters of a word
+  function shuffleWord(word) {
+    const arr = word.split('');
+    for (let i = arr.length -1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr.join('');
+  }
+
+  // Function to select a new word
+  function newWord() {
+    currentWord = words[Math.floor(Math.random() * words.length)];
+    jumbledWord = shuffleWord(currentWord);
+    // Ensure the jumble isn't the same as the word
+    if (jumbledWord === currentWord) {
+      newWord();
+      return;
+    }
+    document.getElementById('jumbledWords').textContent = jumbledWord;
+    document.getElementById('userInput').value = '';
+    document.getElementById('message').textContent = '';
+  }
+
+  // Handle submit button click
+  document.getElementById('submitBtn').addEventListener('click', () => {
+    const userAnswer = document.getElementById('userInput').value.trim().toLowerCase();
+    if (userAnswer === currentWord) {
+      document.getElementById('message').textContent = 'Correct! Well done!';
+      setTimeout(newWord, 2000);
+    } else {
+      document.getElementById('message').textContent = 'Try again!';
+    }
+  });
+
+  // Initialize the game
+  window.onload = newWord;
+</script>
+
+</body>
+</html>
